@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="问一程心事，见今日微光。抽取一枚专属于你的今日命运签。">
+  <meta http-equiv="Content-Language" content="zh-CN">
+  <title>一念 · 今日命签</title>
+  <style>
+    :root{color-scheme:dark;--ink:#071515;--jade:#b9dec9;--gold:#d4b27a;--paper:#e8eee7}
+    *{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font-family:"Songti SC","Noto Serif SC",SimSun,serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}
+    main{min-height:100vh;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 18%,rgba(37,87,74,.38),transparent 32%),linear-gradient(140deg,#06100f 0%,#0a1d19 55%,#061312 100%)}
+    .stars{position:absolute;inset:0;opacity:.42;pointer-events:none;background-image:radial-gradient(circle,rgba(225,235,215,.55) 0 1px,transparent 1.5px);background-size:73px 73px;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+    header{position:relative;z-index:2;max-width:1120px;margin:auto;padding:28px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(220,230,215,.1)}
+    .brand{display:flex;align-items:center;gap:12px;letter-spacing:.15em;font-size:14px}.brand-mark{width:36px;height:36px;border:1px solid rgba(212,178,122,.65);color:var(--gold);display:grid;place-items:center;transform:rotate(45deg)}.brand-mark i{font-style:normal;transform:rotate(-45deg)}
+    .date{color:#9db0a9;font-size:12px;letter-spacing:.12em}.hero{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:80px 24px 54px;text-align:center}
+    .eyebrow{color:var(--gold);font-size:12px;letter-spacing:.32em;display:flex;justify-content:center;align-items:center;gap:12px}.eyebrow span{width:25px;height:1px;background:var(--gold)}
+    h1{margin:24px 0 20px;font-size:clamp(44px,7vw,72px);line-height:1.16;font-weight:400;letter-spacing:.07em}h1 em{color:var(--jade);font-style:normal}.intro{color:#a5b3ad;font-size:15px;line-height:2;margin-bottom:36px}
+    .card{background:linear-gradient(145deg,rgba(17,45,39,.88),rgba(8,28,25,.92));border:1px solid rgba(185,222,201,.18);box-shadow:0 28px 80px rgba(0,0,0,.32);padding:30px;text-align:left;backdrop-filter:blur(18px)}
+    form{display:grid;grid-template-columns:1fr 1fr;gap:22px}label,legend{color:#aabbb4;font-size:12px;letter-spacing:.12em}input{width:100%;margin-top:10px;border:0;border-bottom:1px solid rgba(195,215,202,.22);background:rgba(0,0,0,.12);color:#fff;padding:13px 12px;outline:none}input:focus{border-color:var(--gold)}
+    fieldset{grid-column:1/-1;border:0;padding:0;margin:0}.themes{display:flex;gap:8px;margin-top:12px}.themes button{flex:1;padding:10px;background:transparent;color:#93a79e;border:1px solid rgba(190,210,200,.14)}.themes button.active{color:#09201a;background:var(--jade);border-color:var(--jade)}
+    .draw{grid-column:1/-1;border:0;background:linear-gradient(90deg,#c8a568,#e0c58f);color:#10201b;padding:16px 20px;letter-spacing:.18em}.privacy{grid-column:1/-1;text-align:center;color:#6e837a;font-size:10px;margin:-10px 0 0}
+    .loading{min-height:260px;display:grid;place-items:center;text-align:center;color:#a8b7b0}.moon{margin:auto;width:86px;height:86px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-size:28px;animation:pulse 1.3s infinite alternate}@keyframes pulse{to{box-shadow:0 0 38px rgba(212,178,122,.25);transform:scale(1.04)}}
+    .result{position:relative;z-index:2;max-width:860px;margin:0 auto 70px;padding:38px;background:#f0efe7;color:#172722;box-shadow:0 30px 100px rgba(0,0,0,.4)}.result-top{display:flex;justify-content:space-between;gap:30px;border-bottom:1px solid #d5d4c9;padding-bottom:26px}.result-kicker{color:#927343;font-size:11px;letter-spacing:.22em}
+    h2{font-size:42px;letter-spacing:.18em;font-weight:400;margin:12px 0}blockquote{margin:0;color:#657069;font-size:14px}.score{width:112px;aspect-ratio:1;border:1px solid #bba67b;border-radius:50%;display:grid;place-content:center;text-align:center;flex:none}.score strong{font-size:36px;font-weight:400}.score span{font-size:10px;color:#88775a}
+    .score-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px 34px;margin:28px 0}.score-grid>div{display:grid;grid-template-columns:36px 1fr 24px;align-items:center;gap:10px;font-size:12px}.bar{height:3px;background:#d6d8d0}.bar i{display:block;height:100%;background:#477464}
+    .oracle{border-left:2px solid #b28b4f;padding:4px 0 4px 18px}.oracle span,.lucky span{font-size:10px;color:#90764f;letter-spacing:.15em}.oracle p{margin:8px 0 0;line-height:1.8}.lucky{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;border:1px solid #d4d3c8}.lucky div{padding:16px;text-align:center;border-right:1px solid #d4d3c8}.lucky div:last-child{border:0}.lucky b{display:block;margin-top:6px;font-weight:400}
+    .again{display:block;margin:24px auto 0;border:0;border-bottom:1px solid #365c4f;background:transparent;color:#365c4f;padding:6px 2px}footer{position:relative;z-index:1;padding:26px;text-align:center;color:#61766e;font-size:11px;letter-spacing:.08em;border-top:1px solid rgba(220,230,215,.08)}[hidden]{display:none!important}
+    @media(max-width:640px){header{padding:20px}.date{display:none}.hero{padding-top:52px}form{grid-template-columns:1fr}form label,fieldset,.draw,.privacy{grid-column:1}.themes{display:grid;grid-template-columns:1fr 1fr}.result{margin:0 14px 45px;padding:26px 20px}.result-top{align-items:center}.score{width:88px}h2{font-size:32px}.score-grid{grid-template-columns:1fr}.lucky div{padding:12px 4px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="stars"></div>
+  <header><div class="brand"><span class="brand-mark"><i>玄</i></span><span>一念 · 今日命签</span></div><span class="date" id="date"></span></header>
+  <section class="hero">
+    <div class="eyebrow"><span></span>每日一签 · 观心见己</div>
+    <h1>问一程心事，<br><em>见今日微光</em></h1>
+    <p class="intro">输入你的信息，抽取一枚专属于今天的命运签。<br>答案不在远方，也许就在你心里。</p>
+    <form class="card" id="fortune-form">
+      <label>如何称呼你<input id="name" placeholder="输入名字或昵称" maxlength="12" required></label>
+      <label>你的出生日期<input id="birthday" type="date" required></label>
+      <fieldset><legend>此刻最想问</legend><div class="themes" id="themes"><button type="button" class="active">综合</button><button type="button">事业</button><button type="button">感情</button><button type="button">财运</button></div></fieldset>
+      <button class="draw" type="submit">抽取今日命签　→</button>
+      <p class="privacy">信息仅用于生成本次结果，不会上传或保存</p>
+    </form>
+    <div class="card loading" id="loading" hidden><div><div class="moon">玄</div><p>正在听见你的心意…</p></div></div>
+  </section>
+  <section class="result" id="result" hidden>
+    <div class="result-top"><div><span class="result-kicker" id="kicker"></span><h2 id="title"></h2><blockquote id="verse"></blockquote></div><div class="score"><strong id="total"></strong><span>综合指数</span></div></div>
+    <div class="score-grid" id="scores"></div>
+    <div class="oracle"><span>今日指引</span><p id="advice"></p></div>
+    <div class="lucky"><div><span>幸运色</span><b id="lucky-color"></b></div><div><span>幸运数字</span><b id="lucky-number"></b></div><div><span>宜行方位</span><b id="direction"></b></div></div>
+    <button class="again" id="again">再问一签</button>
+  </section>
+  <footer>◌　命理是一面镜子，选择始终在你手中 · 本应用仅供娱乐</footer>
+</main>
+<script>
+  const fortunes=[
+    {title:"云开见月",verse:"且听风吟，静待花开。你在意的答案，正在路上。",advice:"今天适合把复杂的事拆小，从最确定的一步开始。",lucky:"雾蓝",number:7,direction:"东南"},
+    {title:"星河入梦",verse:"心有所向，素履以往。微小的坚持会带来回响。",advice:"主动联系一位许久未见的人，新的线索藏在旧缘分里。",lucky:"朱砂",number:3,direction:"正南"},
+    {title:"竹报平安",verse:"慢一点，也是在向前。好消息往往在平静处发生。",advice:"先整理环境，再处理决定；清晰的空间会带来清晰的心。",lucky:"松绿",number:8,direction:"正东"},
+    {title:"风生水起",verse:"旧章将尽，新页初开。你比想象中更接近转机。",advice:"把握午后的灵感，但重要承诺不妨再睡一晚。",lucky:"鎏金",number:6,direction:"西北"}
+  ];
+  let theme="综合";
+  const $=id=>document.getElementById(id);
+  $("date").textContent=new Intl.DateTimeFormat("zh-CN",{month:"long",day:"numeric",weekday:"long"}).format(new Date());
+  [...$("themes").children].forEach(btn=>btn.onclick=()=>{[...$("themes").children].forEach(x=>x.classList.remove("active"));btn.classList.add("active");theme=btn.textContent});
+  function hash(s){return [...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,2166136261)}
+  $("fortune-form").onsubmit=e=>{e.preventDefault();const form=e.currentTarget;form.hidden=true;$("loading").hidden=false;setTimeout(()=>{const v=hash(`${$("name").value}-${$("birthday").value}-${theme}-${new Date().toISOString().slice(0,10)}`),f=fortunes[v%4],scores={事业:68+v%26,感情:65+(v>>3)%29,财运:62+(v>>6)%30,状态:70+(v>>9)%25};$("kicker").textContent=theme+" · 今日命签";$("title").textContent=f.title;$("verse").textContent="“"+f.verse+"”";$("advice").textContent=f.advice;$("lucky-color").textContent=f.lucky;$("lucky-number").textContent=f.number;$("direction").textContent=f.direction;$("total").textContent=Math.round(Object.values(scores).reduce((a,b)=>a+b,0)/4);$("scores").innerHTML=Object.entries(scores).map(([k,n])=>`<div><span>${k}</span><div class="bar"><i style="width:${n}%"></i></div><b>${n}</b></div>`).join("");$("loading").hidden=true;$("result").hidden=false;$("result").scrollIntoView({behavior:"smooth"})},700)};
+  $("again").onclick=()=>{$("result").hidden=true;$("fortune-form").hidden=false;scrollTo({top:0,behavior:"smooth"})};
+</script>
+</body>
+</html>
